@@ -4,7 +4,6 @@ main: sh.okx.railswitch.RailSwitch
 author: Okx
 api-version: '1.14'
 description: Easily make rail switches for automated destination selection
-softdepend: [Citadel, NameLayer]
 commands:
   setdestination:
     usage: /<command> <destination>

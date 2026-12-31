@@ -1,6 +1,5 @@
 package sh.okx.railswitch.listener;
 
-import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.World;
@@ -14,10 +13,6 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.block.BlockRedstoneEvent;
 import sh.okx.railswitch.RailSwitch;
-import vg.civcraft.mc.citadel.Citadel;
-import vg.civcraft.mc.citadel.ReinforcementManager;
-import vg.civcraft.mc.citadel.reinforcement.PlayerReinforcement;
-import vg.civcraft.mc.citadel.reinforcement.Reinforcement;
 
 import java.util.Optional;
 
@@ -49,11 +44,6 @@ public class DetectorRailActivateListener implements Listener {
     String[] lines = ((Sign) above.getState()).getLines();
     if (!(lines[0].equalsIgnoreCase(NORMAL_SWITCH_TYPE)
         || lines[0].equalsIgnoreCase(INVERTED_SWITCH_TYPE))) {
-      return;
-    }
-
-    if (Bukkit.getPluginManager().isPluginEnabled("Citadel")
-        && !isSameReinforcementGroup(block.getLocation(), above.getLocation())) {
       return;
     }
 
@@ -89,20 +79,6 @@ public class DetectorRailActivateListener implements Listener {
       }
     }
     return false;
-  }
-
-  private boolean isSameReinforcementGroup(Location a, Location b) {
-    ReinforcementManager rein = Citadel.getReinforcementManager();
-    Reinforcement reinA = rein.getReinforcement(a);
-    Reinforcement reinB = rein.getReinforcement(b);
-    if (!(reinA instanceof PlayerReinforcement) || !(reinB instanceof PlayerReinforcement)) {
-      return false;
-    }
-
-    PlayerReinforcement playerReinA = (PlayerReinforcement) reinA;
-    PlayerReinforcement playerReinB = (PlayerReinforcement) reinB;
-
-    return playerReinA.getGroup().equals(playerReinB.getGroup());
   }
 
   /**
